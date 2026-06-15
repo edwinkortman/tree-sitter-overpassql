@@ -1,0 +1,68 @@
+================================================================================
+Settings block
+================================================================================
+
+[out:json][timeout:25];
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (setting_block
+    (setting name: (identifier) value: (identifier))
+    (setting name: (identifier) value: (number))))
+
+================================================================================
+Simple query with tag filter and bbox
+================================================================================
+
+node["amenity"="cafe"](50.6,7.0,50.8,7.3);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (query_statement
+    type: (query_type)
+    (tag_filter
+      key: (string)
+      operator: (comparison_operator)
+      value: (string))
+    (spatial_filter
+      (bbox (number) (number) (number) (number)))))
+
+================================================================================
+Union with set assignment
+================================================================================
+
+(
+  node["amenity"="cafe"];
+  way["amenity"="cafe"];
+)->.food;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (union_statement
+    (query_statement
+      type: (query_type)
+      (tag_filter key: (string) operator: (comparison_operator) value: (string)))
+    (query_statement
+      type: (query_type)
+      (tag_filter key: (string) operator: (comparison_operator) value: (string))))
+  (assign_set (identifier)))
+
+================================================================================
+Output and recursion
+================================================================================
+
+.food >;
+out body geom qt;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (recurse_statement
+    (input_set (identifier)))
+  (output_statement
+    (output_modifier)
+    (output_modifier)
+    (output_modifier)))

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  grammar:
+    name: Tree-sitter grammar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install tree-sitter CLI
+        run: npm install -g tree-sitter-cli@^0.22.0
+
+      - name: Generate parser
+        run: tree-sitter generate
+
+      - name: Verify committed parser is in sync with grammar.js
+        run: |
+          if ! git diff --quiet -- src/; then
+            echo "::error::src/ is out of date. Run 'tree-sitter generate' and commit the result."
+            git diff -- src/
+            exit 1
+          fi
+
+      - name: Run corpus tests
+        run: tree-sitter test

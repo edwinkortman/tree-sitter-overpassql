@@ -1,0 +1,58 @@
+{
+  "name": "tree-sitter-overpassql",
+  "version": "0.1.0",
+  "description": "OverpassQL grammar for tree-sitter",
+  "author": "Edwin Kortman <edwin.kortman@pm.me>",
+  "license": "MIT",
+  "main": "bindings/node",
+  "types": "bindings/node",
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "overpassql",
+    "overpass",
+    "openstreetmap"
+  ],
+  "files": [
+    "grammar.js",
+    "binding.gyp",
+    "prebuilds/**",
+    "bindings/node/*",
+    "queries/*",
+    "src/**"
+  ],
+  "devDependencies": {
+    "tree-sitter-cli": "^0.22.0",
+    "prebuildify": "^6.0.0"
+  },
+  "scripts": {
+    "build": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse",
+    "install": "node-gyp-build",
+    "prebuildify": "prebuildify --napi --strip"
+  },
+  "tree-sitter": [
+    {
+      "scope": "source.overpassql",
+      "file-types": [
+        "overpassql",
+        "overpass",
+        "osm3s",
+        "oql"
+      ],
+      "injection-regex": "^overpassql$"
+    }
+  ],
+  "dependencies": {
+    "node-gyp-build": "^4.8.0"
+  },
+  "peerDependencies": {
+    "tree-sitter": "^0.21.0"
+  },
+  "peerDependenciesMeta": {
+    "tree_sitter": {
+      "optional": true
+    }
+  }
+}
